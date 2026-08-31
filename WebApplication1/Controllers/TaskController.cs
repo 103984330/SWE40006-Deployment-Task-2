@@ -9,9 +9,16 @@ namespace WebApplication1.Controllers
     {
         private static List<TaskItem> _tasks = new List<TaskItem>();
         private static int _nextId = 1;
+        private readonly IConfiguration _config;
+
+        public TasksController(IConfiguration config)
+        {
+            _config = config;
+        }
 
         public IActionResult Index()
         {
+            ViewBag.WelcomeMessage = _config["AppSettings:WelcomeMessage"];
             return View(_tasks);
         }
 
